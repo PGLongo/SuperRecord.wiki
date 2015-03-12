@@ -2,7 +2,7 @@
  - [Entity Creation](#entity-creation)
  - [Entity Deletion](#entity-deletion)
 
-Assuming you have the following class
+Assuming that you have the following class
 ```swift
 @objc(Pokemon)
 class Pokemon: NSManagedObject {
@@ -31,7 +31,7 @@ class Type: NSManagedObject {
  Charizard.level = 36
  Charizard.type = fireType
 ```
-Or if you think the Entity already exists you can search it using one of his attribute
+Or if you think that the Entity already exists, you can search it using one of its attributes
 ```swift 
  let sameCharizardOfBefore = Pokemon.findFirstOrCreateWithAttribute("name", value: "Charizard", 
 context: managedObjectContext) // returns the previously created Charizard
