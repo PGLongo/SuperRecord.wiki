@@ -34,3 +34,14 @@ Or you can search using a NSPredicate
 
         let predicate =  NSPredicate(format: "%K = %@", "name","Charizard")
         let anotherCharizard  = Pokemon.findFirstOrCreateWithPredicate(predicate, context: managedObjectContext) as Pokemon
+
+
+# Entity Deletion
+
+SuperRecord makes NSManagedObject deletion very simple
+### Delete all Entities
+        Pokemon.deleteAll(context: managedObjectContext);  
+### Delete all Entities matching a NSPredicate
+        var predicate = NSPredicate (format: "level == %d", 36)
+        Pokemon.deleteAll(predicate, context: managedObjectContext)
+  
