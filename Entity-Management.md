@@ -1,3 +1,7 @@
+# Contents
+ - [Entity Creation](#entity-creation)
+ - [Entity Deletion](#entity-deletion)
+
 Assuming you have the following class
 ```swift
 @objc(Pokemon)
