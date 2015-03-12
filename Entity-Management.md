@@ -1,47 +1,56 @@
 Assuming you have the following class
+```swift
+@objc(Pokemon)
+class Pokemon: NSManagedObject {
+	@NSManaged var level: NSNumber
+	@NSManaged var name: String
+	@NSManaged var id: NSNumber
+	@NSManaged var type: Type
+}
 
-	@objc(Pokemon)
-	class Pokemon: NSManagedObject {
-		@NSManaged var level: NSNumber
-		@NSManaged var name: String
-		@NSManaged var id: NSNumber
-		@NSManaged var type: Type
-	}
-	
-	@objc(Type)
-	class Type: NSManagedObject {
-		@NSManaged var id: NSNumber
-		@NSManaged var name: String
-		@NSManaged var pokemons: NSSet
-	}
+@objc(Type)
+class Type: NSManagedObject {
+	@NSManaged var id: NSNumber
+	@NSManaged var name: String
+	@NSManaged var pokemons: NSSet
+}
+```
 # Entity Creation
-        let fireType = Type.createNewEntity(context: managedObjectContext) as Type;
-        fireType.name = "Fire";
-    
-        let Charizard = Pokemon.createNewEntity(context: managedObjectContext) as Pokemon;
+```swift
+ let fireType = Type.createNewEntity(context: managedObjectContext) as Type;
+ fireType.name = "Fire";
 
-        Charizard.id = "4"
-        Charizard.name = "Charizard"
-        Charizard.level = 36
-        Charizard.type = fireType
+ let Charizard = Pokemon.createNewEntity(context: managedObjectContext) as Pokemon;
 
+ Charizard.id = "4"
+ Charizard.name = "Charizard"
+ Charizard.level = 36
+ Charizard.type = fireType
+```
 Or if you think the Entity already exists you can search it using one of his attribute
-
-        let sameCharizardOfBefore = Pokemon.findFirstOrCreateWithAttribute("name", value: "Charizard", context: managedObjectContext) // returns the previously created Charizard
-        let newCharmender = Pokemon.findFirstOrCreateWithAttribute("name", value: "Charmender", context: managedObjectContext) // returns a new NSManagedObject
+```swift 
+ let sameCharizardOfBefore = Pokemon.findFirstOrCreateWithAttribute("name", value: "Charizard", 
+context: managedObjectContext) // returns the previously created Charizard
+ let newCharmender = Pokemon.findFirstOrCreateWithAttribute("name", value: "Charmender", context: managedObjectContext) // returns a new NSManagedObject
+```
 	
 Or you can search using a NSPredicate
-
-        let predicate =  NSPredicate(format: "%K = %@", "name","Charizard")
-        let anotherCharizard  = Pokemon.findFirstOrCreateWithPredicate(predicate, context: managedObjectContext) as Pokemon
-
+```swift  
+ let predicate =  NSPredicate(format: "%K = %@", "name","Charizard")
+ let anotherCharizard  = Pokemon.findFirstOrCreateWithPredicate(predicate, context: managedObjectContext) as Pokemon
+```
 
 # Entity Deletion
 
 SuperRecord makes NSManagedObject deletion very simple
 ### Delete all Entities
-        Pokemon.deleteAll(context: managedObjectContext);  
+
+```swift
+ Pokemon.deleteAll(context: managedObjectContext);  
+```
 ### Delete all Entities matching a NSPredicate
-        var predicate = NSPredicate (format: "level == %d", 36)
-        Pokemon.deleteAll(predicate, context: managedObjectContext)
+```swift 
+ var predicate = NSPredicate (format: "level == %d", 36)
+ Pokemon.deleteAll(predicate, context: managedObjectContext)
+```
   
