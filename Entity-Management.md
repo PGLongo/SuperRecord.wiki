@@ -20,6 +20,8 @@ class Type: NSManagedObject {
 }
 ```
 # Entity Creation
+
+### Create an Entity
 ```swift
  let fireType = Type.createNewEntity(context: managedObjectContext) as Type;
  fireType.name = "Fire";
@@ -31,14 +33,15 @@ class Type: NSManagedObject {
  Charizard.level = 36
  Charizard.type = fireType
 ```
-Or if you think that the Entity already exists, you can search it using one of its attributes
+### Create an Entity of find one if exists
+If you think that the Entity already exists or you don't want duplicates, you can search it using one of its attributes
 ```swift 
  let sameCharizardOfBefore = Pokemon.findFirstOrCreateWithAttribute("name", value: "Charizard", 
 context: managedObjectContext) // returns the previously created Charizard
  let newCharmender = Pokemon.findFirstOrCreateWithAttribute("name", value: "Charmender", context: managedObjectContext) // returns a new NSManagedObject
 ```
 	
-Or you can search using a NSPredicate
+Or using a NSPredicate
 ```swift  
  let predicate =  NSPredicate(format: "%K = %@", "name","Charizard")
  let anotherCharizard  = Pokemon.findFirstOrCreateWithPredicate(predicate, context: managedObjectContext) as Pokemon
